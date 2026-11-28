@@ -27,14 +27,6 @@
     <span class="countdown-time" id="countdownTime">--:--:--</span>
   </div>
 
-  <!-- AdSense top slot -->
-  <ins class="adsbygoogle"
-       style="display:block; margin:14px 0;"
-       data-ad-client="ca-pub-1165244338225367"
-       data-ad-slot="0000000001"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
   <!-- Morning banner -->
   <div class="morning-banner" id="morningBanner">
@@ -92,14 +84,6 @@
     <a href="{{ url_for('story_page', story_id=story_id|default('bridge')) }}" style="display:inline-block;background:#315945;color:white;padding:12px 20px;border-radius:24px;text-decoration:none">絵と物語を楽しむ →</a>
     <p style="font-size:12px;color:#66745d;margin-top:10px">3つの共通物語から選べます。無料・音声なし。</p>
   </section>
-  <!-- AdSense mid slot -->
-  <ins class="adsbygoogle"
-       style="display:block; margin:14px 0;"
-       data-ad-client="ca-pub-1165244338225367"
-       data-ad-slot="0000000002"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 
   <!-- Lucky -->
   <div class="lucky-strip">
@@ -170,6 +154,8 @@
       <a href="{{ url_for('privacy') }}">プライバシーポリシー</a>
       <a href="{{ url_for('tokushoho') }}">特定商取引法</a>
       <a href="{{ url_for('disclaimer') }}">免責事項</a>
+      <a href="{{ url_for('about') }}">運営者について</a>
+      <a href="{{ url_for('articles') }}">読みもの</a>
     </div>
     <a href="{{ url_for('reset') }}" class="reset-link">名前を変更する</a>
     <a href="{{ url_for('couple') }}" class="reset-link" style="color:#ce93d8">💕 相性占いを試す</a>

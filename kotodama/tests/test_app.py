@@ -246,3 +246,55 @@ def test_sitemap_contains_all_50_names(client):
     resp = client.get("/sitemap.xml")
     body = resp.data.decode("utf-8")
     assert body.count("<loc>") >= 51  # 1 root + 50 name pages
+
+
+def test_ads_txt_lists_publisher(client):
+    resp = client.get("/ads.txt")
+    assert resp.status_code == 200
+    assert resp.content_type.startswith("text/plain")
+    assert resp.data.decode() == "google.com, pub-1165244338225367, DIRECT, f08c47fec0942fa0\n"
+
+
+def test_about_page_has_operator_and_contact(client):
+    resp = client.get("/about")
+    assert resp.status_code == 200
+    body = resp.data.decode("utf-8")
+    assert "木花咲耶姫" in body
+    assert "konohana3sakuyahime3@gmail.com" in body
+
+
+def test_articles_index_links_every_article(client):
+    from articles import ARTICLES
+    body = client.get("/articles").data.decode("utf-8")
+    for slug in ARTICLES:
+        assert f"/articles/{slug}" in body
+
+
+def test_article_page_returns_200(client):
+    resp = client.get("/articles/what-is-kotodama")
+    assert resp.status_code == 200
+    assert "言霊" in resp.data.decode("utf-8")
+
+
+def test_unknown_article_returns_404(client):
+    assert client.get("/articles/nope").status_code == 404
+
+
+def test_sitemap_includes_about_and_articles(client):
+    body = client.get("/sitemap.xml").data.decode("utf-8")
+    assert "/about</loc>" in body
+    assert "/articles/rokuyo</loc>" in body
+
+
+def test_pages_have_no_placeholder_ad_slots(client):
+    with client.session_transaction() as sess:
+        sess["sei"], sess["mei"], sess["yomi"] = "山田", "花子", "はなこ"
+    with patch("app.get_today_stats", return_value=SAMPLE_STATS), \
+         patch("app.analyze_name", return_value={}), \
+         patch("app.generate_fortune", return_value=SAMPLE_FORTUNE), \
+         patch("app.get_cached", return_value=None), \
+         patch("app.set_cached"):
+        pages = [client.get("/fortune"), client.get("/couple")]
+    pages.append(client.get("/name/さくら"))
+    for resp in pages:
+        assert 'data-ad-slot="000000' not in resp.data.decode("utf-8")
