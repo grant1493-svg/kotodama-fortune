@@ -9,6 +9,7 @@ from popular_names import get_name_entry, get_related_names
 from stats_fetcher import get_today_stats
 from image_generator import generate_fortune_image
 from stories import STORIES, recommend_story
+from articles import ARTICLES
 
 load_dotenv()
 
@@ -110,6 +111,29 @@ def disclaimer():
     return render_template("disclaimer.html")
 
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+@app.route("/articles")
+def articles():
+    return render_template("articles.html", articles=ARTICLES)
+
+
+@app.route("/articles/<slug>")
+def article_page(slug):
+    if slug not in ARTICLES:
+        abort(404)
+    return render_template("article.html", slug=slug, article=ARTICLES[slug], articles=ARTICLES)
+
+
+@app.route("/ads.txt")
+def ads_txt():
+    content = "google.com, pub-1165244338225367, DIRECT, f08c47fec0942fa0\n"
+    return Response(content, mimetype="text/plain")
+
+
 @app.route("/fortune/image.png")
 def fortune_image():
     if "sei" not in session:
@@ -208,7 +232,7 @@ def sitemap():
     from popular_names import POPULAR_NAMES
     base_url = request.url_root.rstrip("/")
     today = datetime.date.today().isoformat()
-    xml = render_template("sitemap.xml", base_url=base_url, names=POPULAR_NAMES, today=today)
+    xml = render_template("sitemap.xml", base_url=base_url, names=POPULAR_NAMES, articles=ARTICLES, today=today)
     return Response(xml, mimetype="application/xml")
 
 

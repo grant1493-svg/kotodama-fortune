@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | ことだま占い{% endblock %}
+{% block description %}{{ article.description }}{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ article.title | tojson }},
+  "description": {{ article.description | tojson }},
+  "datePublished": "{{ article.published }}",
+  "url": "https://www.kotodama-uranai.com/articles/{{ slug }}",
+  "inLanguage": "ja",
+  "author": {"@type": "Person", "name": "木花咲耶姫"},
+  "publisher": {"@type": "Organization", "name": "ことだま占い", "url": "https://www.kotodama-uranai.com"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<article class="legal-container">
+  <h1>{{ article.title }}</h1>
+  <p style="font-size:11px;color:#aaa">公開日：{{ article.published }}　文：木花咲耶姫</p>
+  {% for heading, paragraphs in article.sections %}
+  <h2>{{ heading }}</h2>
+  {% for p in paragraphs %}
+  <p>{{ p }}</p>
+  {% endfor %}
+  {% endfor %}
+
+  <a href="{{ url_for('register') }}" style="text-decoration:none">
+    <button class="btn-primary" style="margin-top:20px">✨ あなたの名前の言霊を占う →</button>
+  </a>
+
+  <h2>ほかの読みもの</h2>
+  <ul>
+    {% for other_slug, other in articles.items() if other_slug != slug %}
+    <li><a href="{{ url_for('article_page', slug=other_slug) }}" style="color:#b06090">{{ other.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p>
+    <a href="{{ url_for('articles') }}" style="color:#b06090">読みもの一覧</a> ・
+    <a href="{{ url_for('about') }}" style="color:#b06090">運営者について</a> ・
+    <a href="{{ url_for('privacy') }}" style="color:#b06090">プライバシーポリシー</a>
+  </p>
+</article>
+{% endblock %}
